@@ -1,0 +1,207 @@
+/* ----------- VARIABLES ----------- */
+
+:root {
+    --bg: #121212;
+    --text: #ffffff;
+    --card: #1f1f1f;
+    --accent: #00b894;
+}
+
+.light-mode {
+    --bg: #f4f4f4;
+    --text: #000000;
+    --card: #ffffff;
+    --accent: #0984e3;
+}
+
+
+/* ----------- GLOBAL STYLES ----------- */
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    transition: 0.3s;
+}
+
+img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.fade {
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+
+/* ----------- NAVBAR ----------- */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    padding: 15px 40px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.hamburger {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.theme-toggle {
+    background: var(--accent);
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    color: #fff;
+}
+
+
+/* ----------- HERO SECTION ----------- */
+
+.hero {
+    padding: 40px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* ----------- GRID SECTION (CSS GRID) ----------- */
+
+.grid-section {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 40px;
+}
+
+.grid-card {
+    background: var(--card);
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+
+/* ----------- THREE COLUMN FLEX LAYOUT ----------- */
+
+.content {
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 40px;
+    flex: 1;
+    text-align: center;
+    border-radius: 12px;
+}
+
+
+/* ----------- FOOTER ----------- */
+
+footer {
+    background: #333;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+
+/* ===================================================== */
+/* =========== TABLET LAYOUT (<= 992px) ================ */
+/* ===================================================== */
+
+@media (max-width: 992px) {
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-links {
+        margin-top: 10px;
+    }
+
+    .grid-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content {
+        flex-wrap: wrap;
+    }
+
+    .card {
+        flex: 1 1 calc(50% - 20px);
+    }
+}
+
+
+/* ===================================================== */
+/* =========== MOBILE LAYOUT (<= 600px) ================ */
+/* ===================================================== */
+
+@media (max-width: 600px) {
+
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: var(--card);
+        gap: 10px;
+        padding: 15px;
+        margin-top: 10px;
+        border-radius: 8px;
+        animation: fadeIn 0.5s ease;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .grid-section {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        flex-direction: column;
+    }
+
+    .card {
+        padding: 25px;
+        font-size: 18px;
+    }
+
+    .hero {
+        padding: 20px;
+    }
+}

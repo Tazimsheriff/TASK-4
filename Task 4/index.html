@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fully Responsive Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <h1 class="logo">My Website</h1>
+
+        <!-- Hamburger Icon -->
+        <div class="hamburger" id="hamburger">
+            ☰
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="nav-links" id="navLinks">
+            <a href="#">Home</a>
+            <a href="#">Services</a>
+            <a href="#">Projects</a>
+            <a href="#">Contact</a>
+        </nav>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h2>MY FIRST RESPONSIVE WEBSITE</h2>
+        <p>Now with animations, dark/light theme, grid layout, and a mobile menu!!</p>
+        <img src="https://via.placeholder.com/900x400" alt="hero image">
+    </section>
+
+    <!-- GRID SECTION -->
+    <section class="grid-section">
+        <div class="grid-card">NORTH</div>
+        <div class="grid-card">SOUTH</div>
+        <div class="grid-card">EAST</div>
+        <div class="grid-card">WEST</div>
+    </section>
+
+    <!-- THREE COLUMN CONTENT -->
+    <section class="content">
+        <div class="card fade">Hello</div>
+        <div class="card fade">Vanakam</div>
+        <div class="card fade">Namaste</div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 Tazim Website</p>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById("hamburger");
+        const navLinks = document.getElementById("navLinks");
+
+        hamburger.onclick = () => {
+            navLinks.classList.toggle("show");
+        };
+
+        // Theme Toggle
+        const themeToggle = document.getElementById("themeToggle");
+
+        themeToggle.onclick = () => {
+            document.body.classList.toggle("light-mode");
+            themeToggle.textContent = 
+                document.body.classList.contains("light-mode") ? "🌞" : "🌙";
+        };
+    </script>
+
+</body>
+</html>
